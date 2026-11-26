@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee8dc">
+<title>Untuk Diriku — Sebuah Buku Panduan</title>
+<style>
+:root{
+  --paper:#f5f0e6;--paper2:#fffdf8;--ink:#302d29;--muted:#777168;
+  --accent:#8b6b52;--accent2:#c8aa8b;--line:#ded5c7;--dark:#282722;
+  --shadow:0 18px 55px rgba(50,42,31,.12)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#e8e1d5;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.75}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(245,240,230,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font-family:Arial,sans-serif}
+.topbar-inner{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.menu{display:flex;gap:16px;overflow:auto;white-space:nowrap}
+.menu a{text-decoration:none;font-size:12px;color:#625b52}
+.menu a:hover{color:var(--accent)}
+.shell{max-width:1180px;margin:34px auto;padding:0 22px;display:grid;grid-template-columns:250px minmax(0,760px);gap:34px;align-items:start}
+.sidebar{position:sticky;top:76px;background:var(--paper);border:1px solid var(--line);padding:22px 20px;box-shadow:var(--shadow)}
+.side-title{font:700 11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.sidebar a{display:block;padding:7px 0;text-decoration:none;font:13px Arial,sans-serif;color:#615b53;border-bottom:1px solid #e8e0d4}
+.sidebar a:hover{color:var(--accent);padding-left:4px}
+.content{min-width:0}
+.cover,.chapter,.closing{background:var(--paper2);box-shadow:var(--shadow);border:1px solid #e5ddcf;margin-bottom:26px}
+.cover{min-height:650px;padding:70px 8%;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.cover:before,.cover:after{content:"";position:absolute;border:1px solid #cdbba5;border-radius:50%;width:380px;height:380px;right:-160px;top:-145px}
+.cover:after{width:270px;height:270px;right:-105px;top:-90px}
+.kicker{font:700 11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--accent)}
+.cover h1{font-size:clamp(42px,7vw,76px);font-weight:400;line-height:1.05;max-width:600px;margin:24px 0}
+.cover .subtitle{font-size:18px;color:var(--muted);max-width:490px}
+.cover-rule{width:75px;height:2px;background:var(--accent2);margin:30px 0}
+.dedication{font-size:14px;color:#71695f;line-height:1.8}
+.cover-bottom{position:absolute;bottom:34px;left:8%;right:8%;display:flex;justify-content:space-between;gap:15px;font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8b8174}
+.chapter{padding:clamp(28px,6vw,58px)}
+.chapter-head{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:28px}
+.chapter-no{font:700 11px Arial,sans-serif;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+h2{font-size:clamp(29px,4vw,43px);font-weight:400;line-height:1.2;margin:9px 0}
+.lead{font-size:18px;color:#625b53;max-width:650px}
+h3{font-size:21px;font-weight:400;margin:30px 0 8px;color:#574638}
+p{margin:12px 0}
+ul,ol{padding-left:23px}
+li{padding:4px 0}
+.note{background:#f4eee4;border-left:3px solid var(--accent2);padding:16px 19px;margin:22px 0;color:#5f584f}
+.quote{font-size:22px;line-height:1.5;color:#705942;font-style:italic;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin:28px 0}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{counter-increment:step;position:relative;padding:3px 0 17px 48px}
+.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:2px;color:var(--accent);font:700 12px Arial,sans-serif;letter-spacing:.08em}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:8px 0 8px 30px;position:relative}
+.checklist li:before{content:"□";position:absolute;left:0;color:var(--accent);font-size:18px}
+.reflection{background:#faf7f0;border:1px dashed #cdbba5;padding:20px;margin:20px 0}
+.reflection label{display:block;font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.reflection textarea{width:100%;min-height:95px;border:1px solid var(--line);background:#fffdf9;padding:12px;font:15px Georgia,serif;color:var(--ink);resize:vertical}
+.small{font:12px Arial,sans-serif;color:var(--muted)}
+.closing{padding:55px 8%;text-align:center}
+.closing h2{font-size:38px}
+.footer{text-align:center;color:#83796d;font:11px Arial,sans-serif;padding:10px 20px 40px;letter-spacing:.08em}
+.progress-wrap{height:3px;background:#e5ddcf}
+#progress{height:3px;width:0;background:var(--accent)}
+@media(max-width:850px){
+ .shell{grid-template-columns:1fr;gap:18px;margin-top:18px}
+ .sidebar{position:static;display:none}
+ .menu{gap:13px}
+ .cover{min-height:570px}
+}
+@media(max-width:520px){
+ .topbar-inner{padding:11px 14px}.brand{font-size:10px}.menu a{font-size:11px}
+ .shell{padding:0 12px}.cover{padding:55px 26px;min-height:570px}
+ .cover-bottom{left:26px;right:26px;font-size:8px}
+ .chapter{padding:27px 23px}.lead{font-size:16px}
+}
+@media print{
+ body{background:white}.topbar,.sidebar,.progress-wrap{display:none}
+ .shell{display:block;max-width:none;margin:0;padding:0}.cover,.chapter,.closing{box-shadow:none;break-inside:avoid;margin:0 0 14px}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="topbar">
+ <div class="topbar-inner">
+  <div class="brand">Catatan untuk diri sendiri</div>
+  <nav class="menu" aria-label="Navigasi bab">
+   <a href="#awal">Awal</a><a href="#memahami">Memahami</a><a href="#kenyataan">Kenyataan</a><a href="#meminta-maaf">Penyesalan</a><a href="#batas">Batas</a><a href="#bertumbuh">Bertumbuh</a><a href="#jika-kembali">Jika kembali</a>
+  </nav>
+ </div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+ <p class="side-title">Daftar isi</p>
+ <a href="#awal">Sampul & pengantar</a>
+ <a href="#memahami">01 · Memahami perasaan</a>
+ <a href="#kenyataan">02 · Melihat kenyataan</a>
+ <a href="#meminta-maaf">03 · Mengakui kesalahan</a>
+ <a href="#batas">04 · Menghormati batas</a>
+ <a href="#jika-menghubungi">05 · Jika dia menghubungi</a>
+ <a href="#bertumbuh">06 · Bertumbuh untuk diri sendiri</a>
+ <a href="#jika-kembali">07 · Bila ada kesempatan kedua</a>
+ <a href="#rencana">08 · Rencana 30 hari</a>
+ <a href="#surat">09 · Surat yang tidak harus dikirim</a>
+ <a href="#penutup">Penutup</a>
+</aside>
+<main class="content">
+<section class="cover" id="awal">
+ <div class="kicker">Sebuah buku panduan pribadi</div>
+ <h1>Belajar Melepaskan, Tanpa Harus Berhenti Menyayangi</h1>
+ <p class="subtitle">Panduan kecil untuk memahami perasaan, menerima kenyataan, memperbaiki diri, dan tetap melangkah—apa pun yang terjadi.</p>
+ <div class="cover-rule"></div>
+ <p class="dedication">Catatan tentang seseorang yang pernah begitu berarti:<br><strong>Lintang Jaya Widya Ningrum</strong><br>17 April 2007</p>
+ <div class="cover-bottom"><span>Untuk dibaca perlahan</span><span>Bab kehidupan · Edisi pribadi</span></div>
+</section>
+
+<section class="chapter" id="memahami">
+ <div class="chapter-head"><div class="chapter-no">Bab 01</div><h2>Memahami apa yang sebenarnya kurasakan</h2><p class="lead">Aku tidak perlu menyangkal bahwa aku masih menyayanginya. Namun, aku juga perlu memahami apa yang membuatku terus berharap.</p></div>
+ <p>Aku merindukan perhatian, kepedulian, dan rasa aman yang pernah kurasakan bersamanya. Sikapnya yang tenang, pendiam, dan baik membuatku nyaman. Kedekatan kami pada Juli 2025 menjadi salah satu kenangan yang masih sering kembali dalam pikiranku.</p>
+ <p>Aku ingin dia kembali dekat, memperhatikanku, dan memberiku kesempatan kedua. Aku juga takut membayangkan dia bahagia bersama orang lain. Perasaan itu nyata, tetapi perasaan bukanlah bukti bahwa kami ditakdirkan untuk kembali bersama.</p>
+ <div class="quote">“Aku boleh merindukan seseorang, tanpa harus menjadikan kepulangannya sebagai syarat untuk bahagia.”</div>
+ <h3>Hal yang perlu kuingat</h3>
+ <ul>
+  <li>Merindukan seseorang tidak berarti aku harus terus menghubunginya.</li>
+  <li>Mencintai seseorang tidak memberiku hak untuk meminta balasan perasaan.</li>
+  <li>Kenangan indah boleh kusimpan, tetapi aku tidak harus hidup di dalamnya.</li>
+  <li>Aku bisa berharap, sambil tetap menerima kemungkinan bahwa dia tidak kembali.</li>
+ </ul>
+ <div class="reflection"><label>Jurnal pribadi · Apa yang paling kurindukan?</label><textarea placeholder="Tuliskan dengan jujur. Apakah aku merindukan dirinya, perasaan saat bersamanya, atau keduanya?"></textarea></div>
+</section>
+
+<section class="chapter" id="kenyataan">
+ <div class="chapter-head"><div class="chapter-no">Bab 02</div><h2>Melihat kenyataan dengan jernih</h2><p class="lead">Harapan perlu berjalan bersama fakta, bukan menggantikannya.</p></div>
+ <p>Kami pernah saling mengenal sejak 2022–2023, lalu semakin dekat melalui kegiatan lingkungan pada 2024. Kami menjalin hubungan sekitar September hingga Desember 2024. Setelah berpisah, kami kembali dekat sekitar Juli 2025, tetapi dia mengatakan masih takut untuk menjalin hubungan lagi.</p>
+ <p>Pada November 2025, dia memilih menghentikan komunikasi dengan alasan kesibukan kuliah. Setelah itu, aku beberapa kali mencoba menghubunginya dan memberinya hadiah, tetapi responsnya cenderung dingin atau menolak. Sampai sekarang kami masih saling mengikuti di media sosial, tetapi dia tidak menunjukkan inisiatif untuk kembali dekat.</p>
+ <div class="note"><strong>Kesimpulan yang jujur:</strong> saat ini dia belum menunjukkan keinginan yang jelas untuk membangun kembali hubungan. Itu tidak membuktikan bahwa dia membenciku, tetapi aku juga tidak boleh menganggap sikap kecil—seperti masih saling mengikuti atau pernah cemburu—sebagai tanda bahwa dia ingin kembali.</div>
+ <h3>Apa yang bisa dan tidak bisa kusimpulkan?</h3>
+ <ul>
+  <li><strong>Yang bisa kulihat:</strong> dia pernah takut hubungan yang sama terulang, terutama karena aku pernah memutuskan hubungan secara sepihak.</li>
+  <li><strong>Yang bisa kulihat:</strong> belakangan ini dia menjaga jarak dan tidak aktif membangun komunikasi.</li>
+  <li><strong>Yang tidak bisa kupastikan:</strong> apakah dia masih mencintaiku, merindukanku, atau akan kembali suatu hari nanti.</li>
+ </ul>
+ <p>Aku tidak perlu mencari makna tersembunyi dari setiap unggahan, aktivitas, atau responsnya. Jika seseorang ingin membangun hubungan, hal itu perlu terlihat melalui komunikasi dan usaha yang nyata.</p>
+</section>
+
+<section class="chapter" id="meminta-maaf">
+ <div class="chapter-head"><div class="chapter-no">Bab 03</div><h2>Mengakui kesalahan tanpa mencari pembenaran</h2><p class="lead">Aku punya alasan saat mengakhiri hubungan, tetapi caraku mengambil keputusan tetap bisa melukai.</p></div>
+ <p>Dulu aku merasa komunikasi kami berantakan. Aku merasa sering diabaikan, menghadapi kemarahan yang tidak kupahami, dan sedang sibuk memperjuangkan banyak hal. Aku kewalahan dan memilih mengakhiri hubungan tanpa membicarakan masalah dengan tenang.</p>
+ <p>Kebutuhanku akan komunikasi yang baik sebenarnya valid. Namun, memutuskan hubungan secara sepihak tanpa memberi ruang untuk berdiskusi bisa membuatnya merasa tidak aman. Ketakutannya bahwa aku akan melakukan hal yang sama lagi adalah sesuatu yang perlu kuhormati.</p>
+ <h3>Permintaan maaf yang tulus berarti</h3>
+ <ol class="steps">
+  <li>Menyebutkan kesalahan secara spesifik, bukan sekadar berkata “maaf untuk semuanya”.</li>
+  <li>Mengakui dampaknya tanpa menyalahkan keadaan atau dirinya.</li>
+  <li>Tidak menuntut balasan, pengampunan, atau kesempatan kedua.</li>
+  <li>Membuktikan perubahan melalui sikap, bukan janji yang berlebihan.</li>
+ </ol>
+ <div class="note">Permintaan maaf bukan alat untuk membuka kembali hubungan. Jika dia sedang menjaga jarak, jangan menjadikan permintaan maaf sebagai alasan untuk menerobos batasnya. Aku bisa menulisnya terlebih dahulu untuk diriku sendiri, dan hanya menyampaikannya bila ada ruang komunikasi yang jelas dan pantas.</div>
+ <div class="reflection"><label>Jurnal pribadi · Apa yang ingin kuakui?</label><textarea placeholder="Tuliskan bagian dari tindakanku yang memang menjadi tanggung jawabku. Hindari kalimat yang menyalahkan dia."></textarea></div>
+</section>
+
+<section class="chapter" id="batas">
+ <div class="chapter-head"><div class="chapter-no">Bab 04</div><h2>Menghormati ruang dan batasannya</h2><p class="lead">Menghormati jarak bukan berarti aku tidak peduli. Itu berarti aku menghargai pilihannya.</p></div>
+ <p>Untuk saat ini, pilihan yang paling sehat adalah berhenti memulai kontak dan memberi ruang. Bukan sebagai strategi agar dia rindu, melainkan karena komunikasi harus berlangsung atas kemauan kedua pihak.</p>
+ <h3>Hal yang akan kuhentikan</h3>
+ <ul class="checklist">
+  <li>Mengirim pesan berulang kali ketika tidak mendapat respons hangat.</li>
+  <li>Memberi hadiah dengan harapan dia akan luluh atau kembali.</li>
+  <li>Menggunakan teman sebagai perantara untuk mencari tahu perasaannya.</li>
+  <li>Mengunggah sesuatu hanya untuk memancing cemburu atau mendapatkan perhatian.</li>
+  <li>Memantau aktivitas media sosialnya dan menafsirkan setiap hal sebagai kode.</li>
+ </ul>
+ <p>Jika dia secara langsung meminta agar aku tidak menghubunginya, aku harus menghormati permintaan itu sepenuhnya. Tidak ada hadiah, penjelasan, atau perasaan yang membenarkan pelanggaran batas seseorang.</p>
+ <div class="quote">“Aku tidak akan memaksa seseorang untuk tinggal. Aku akan belajar menjadi seseorang yang juga mampu menghargai pilihan orang lain.”</div>
+</section>
+
+<section class="chapter" id="jika-menghubungi">
+ <div class="chapter-head"><div class="chapter-no">Bab 05</div><h2>Jika suatu hari dia menghubungiku</h2><p class="lead">Satu pesan bukan berarti sebuah hubungan dimulai kembali. Biarkan semuanya berjalan sewajarnya.</p></div>
+ <ol class="steps">
+  <li>Balas dengan tenang dan sewajarnya. Tidak perlu langsung membahas hubungan atau masa lalu.</li>
+  <li>Jangan menganggap keramahan sebagai tanda pasti bahwa dia ingin kembali.</li>
+  <li>Bangun percakapan hanya jika dia juga terlihat nyaman dan ikut berusaha.</li>
+  <li>Jika kedekatan berkembang secara konsisten, bicarakan masa lalu dengan jujur dan tanpa saling menyerang.</li>
+  <li>Tanyakan apa yang dia inginkan, lalu sampaikan kebutuhanku juga. Jangan menebak-nebak.</li>
+ </ol>
+ <div class="note">Aku tidak harus bersikap dingin untuk terlihat kuat, dan tidak harus terlalu antusias untuk membuktikan bahwa aku masih menyayanginya. Cukup hadir dengan sikap yang tulus dan seimbang.</div>
+</section>
+
+<section class="chapter" id="bertumbuh">
+ <div class="chapter-head"><div class="chapter-no">Bab 06</div><h2>Bertumbuh untuk kehidupanku sendiri</h2><p class="lead">Aku ingin sukses karena hidupku layak diperjuangkan, bukan hanya agar suatu hari dia melihat perubahanku.</p></div>
+ <p>Aku ingin terus belajar, bekerja, membangun masa depan, dan menjadi pribadi yang lebih dewasa. Mungkin sebagian kecil dari diriku masih berharap dia suatu hari melihat perubahan itu. Aku tidak perlu membohongi diri sendiri tentang harapan tersebut.</p>
+ <p>Namun, perubahan yang sehat tidak boleh bergantung pada apakah dia menyadarinya. Jika aku hanya bertumbuh agar dia kembali, hidupku akan kembali terasa gagal setiap kali dia tidak memberi respons.</p>
+ <h3>Hal yang ingin kubangun</h3>
+ <ul>
+  <li><strong>Kedewasaan emosional:</strong> belajar mengungkapkan masalah sebelum mengambil keputusan besar.</li>
+  <li><strong>Komunikasi:</strong> menyampaikan kebutuhan dengan jelas, mendengarkan, dan memberi ruang untuk berdiskusi.</li>
+  <li><strong>Pendidikan dan karier:</strong> konsisten mengembangkan kemampuan dan menyelesaikan tanggung jawab.</li>
+  <li><strong>Kemandirian:</strong> memiliki rutinitas, tujuan, pertemanan, dan kebahagiaan di luar hubungan romantis.</li>
+  <li><strong>Harga diri:</strong> tidak terus mengejar seseorang yang belum menunjukkan keinginan untuk berjalan bersama.</li>
+ </ul>
+ <div class="reflection"><label>Jurnal pribadi · Definisi sukses versiku</label><textarea placeholder="Seperti apa kehidupan yang ingin kubangun, bahkan jika dia tidak pernah melihatnya?"></textarea></div>
+</section>
+
+<section class="chapter" id="jika-kembali">
+ <div class="chapter-head"><div class="chapter-no">Bab 07</div><h2>Bila suatu hari ada kesempatan kedua</h2><p class="lead">Kesempatan kedua hanya sehat jika dipilih dan diperjuangkan oleh dua orang.</p></div>
+ <p>Aku pernah mengatakan bahwa jika kami kembali bersama dan masalah komunikasi muncul lagi, aku akan mencoba lebih sabar dan memahami dirinya. Itu niat yang baik, tetapi aku juga tidak boleh menghapus kebutuhanku sendiri.</p>
+ <h3>Hal yang perlu dibangun oleh kedua pihak</h3>
+ <ul>
+  <li>Membicarakan masalah tanpa menghilang, mendiamkan, atau langsung mengakhiri hubungan.</li>
+  <li>Menyampaikan perasaan dan kebutuhan dengan jelas, termasuk ketika sedang sibuk atau membutuhkan waktu sendiri.</li>
+  <li>Mendengarkan tanpa meremehkan perasaan pasangan.</li>
+  <li>Mengakui kesalahan dan memperbaiki perilaku secara konsisten.</li>
+  <li>Menentukan batas dan harapan hubungan bersama-sama.</li>
+ </ul>
+ <div class="note"><strong>Ingat:</strong> sabar bukan berarti menerima pengabaian terus-menerus. Memahami dia juga tidak berarti mengabaikan diriku. Hubungan yang sehat membutuhkan usaha dua arah.</div>
+ <p>Jika hanya aku yang ingin memperbaiki hubungan, itu bukan kesempatan kedua yang sehat. Aku harus siap menerima jawaban apa pun, termasuk jika dia tidak ingin kembali.</p>
+</section>
+
+<section class="chapter" id="rencana">
+ <div class="chapter-head"><div class="chapter-no">Bab 08</div><h2>Rencana 30 hari untuk kembali menata diri</h2><p class="lead">Bukan tantangan untuk melupakan seseorang dalam sebulan, melainkan latihan untuk mengambil kembali kendali atas hidupku.</p></div>
+ <h3>Minggu pertama · Beri ruang</h3>
+ <ul class="checklist"><li>Tidak memulai kontak atau mengirim hadiah.</li><li>Kurangi kebiasaan memeriksa akun media sosialnya.</li><li>Tulis perasaan setiap kali rindu datang.</li><li>Atur tidur, makan, dan aktivitas harian.</li></ul>
+ <h3>Minggu kedua · Kenali diri</h3>
+ <ul class="checklist"><li>Tulis pelajaran dari hubungan dan perpisahan.</li><li>Kenali pemicu yang membuatku terus memikirkannya.</li><li>Luangkan waktu bersama teman atau keluarga.</li><li>Mulai kembali satu kegiatan yang kusukai.</li></ul>
+ <h3>Minggu ketiga · Bangun masa depan</h3>
+ <ul class="checklist"><li>Tetapkan satu target belajar atau pekerjaan yang realistis.</li><li>Kerjakan target kecil setiap hari.</li><li>Latih komunikasi yang sehat dalam hubungan lain.</li><li>Rayakan kemajuan tanpa menunggu pengakuan siapa pun.</li></ul>
+ <h3>Minggu keempat · Evaluasi dengan jujur</h3>
+ <ul class="checklist"><li>Periksa apakah aku lebih mampu mengelola rasa rindu.</li><li>Evaluasi kebiasaan yang ingin kulanjutkan.</li><li>Ingat bahwa tidak ada tenggat untuk sembuh.</li><li>Susun tujuan untuk bulan berikutnya.</li></ul>
+ <p class="small">Catatan: kemajuan tidak selalu lurus. Jika suatu hari aku kembali sedih atau merindukannya, itu bukan berarti semua usahaku gagal.</p>
+</section>
+
+<section class="chapter" id="surat">
+ <div class="chapter-head"><div class="chapter-no">Bab 09</div><h2>Surat yang tidak harus dikirim</h2><p class="lead">Ruang untuk mengatakan hal-hal yang belum sempat kusampaikan, tanpa menjadikan surat ini tuntutan untuk mendapatkan jawaban.</p></div>
+ <p>Lintang,</p>
+ <p>Aku ingin mengakui bahwa dulu aku mengambil keputusan terlalu cepat. Aku sedang kewalahan dan merasa tidak mampu menghadapi masalah komunikasi kita, tetapi aku seharusnya mengajakmu bicara, bukan mengakhiri hubungan secara sepihak.</p>
+ <p>Aku memahami bahwa tindakanku mungkin membuatmu takut untuk mempercayaiku lagi. Aku tidak bisa meminta kamu melupakan hal itu hanya karena sekarang aku menyesal.</p>
+ <p>Aku masih menyimpan banyak kenangan baik tentang kita. Aku pernah berharap kita bisa kembali seperti saat kita dekat lagi, tetapi aku juga mulai belajar bahwa keinginan itu tidak bisa kupaksakan. Kamu berhak menentukan jalanmu sendiri.</p>
+ <p>Aku berharap kamu menjalani hari-harimu dengan baik. Aku juga akan berusaha menjalani hidupku, memperbaiki hal-hal yang memang perlu kuperbaiki, dan belajar menjadi pribadi yang lebih dewasa.</p>
+ <p>Terima kasih untuk hal-hal baik yang pernah ada. Maaf untuk bagian yang pernah menyakitimu.</p>
+ <p>— Aku</p>
+ <div class="note">Surat ini boleh disimpan sebagai latihan refleksi. Tidak semua hal yang kita rasakan harus dikirimkan kepada orang lain. Terkadang, menuliskannya sudah cukup untuk membantu kita memahami diri sendiri.</div>
+ <div class="reflection"><label>Versi suratku sendiri</label><textarea style="min-height:180px" placeholder="Tulis dengan kata-katamu sendiri..."></textarea></div>
+</section>
+
+<section class="closing" id="penutup">
+ <div class="kicker">Halaman terakhir, bukan akhir perjalanan</div>
+ <h2>Aku tetap harus melangkah.</h2>
+ <p>Aku mungkin masih menyayanginya. Mungkin akan ada hari ketika aku kembali mengingatnya, berharap dia hadir, atau bertanya-tanya bagaimana jika dulu semuanya berbeda.</p>
+ <p>Tetapi aku tidak akan menghentikan hidupku di satu kemungkinan. Aku akan terus belajar, bekerja, memperbaiki diri, dan membangun kehidupan yang aku impikan.</p>
+ <p class="quote">“Jika suatu hari jalan kami bertemu kembali, semoga kami bertemu sebagai dua pribadi yang lebih dewasa. Jika tidak, semoga aku tetap tumbuh menjadi seseorang yang bahagia.”</p>
+ <p><strong>Aku boleh berharap. Aku juga harus siap menerima.</strong></p>
+</section>
+<div class="footer">Dibuat sebagai ruang refleksi pribadi · Baca perlahan, kembali kapan pun diperlukan.</div>
+</main>
+</div>
+<script>
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+});
+</script>
+</body>
+</html>
